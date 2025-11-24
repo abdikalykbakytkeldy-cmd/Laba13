@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>PUBG — Лаба 13</title>
+  <style>
+    body {
+      background: #0d0d0d;
+      color: #f2f2f2;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #f0a500;
+      letter-spacing: 2px;
+      font-weight: 900;
+    }
+    input {
+      padding: 10px;
+      border: 2px solid #f0a500;
+      background: #1a1a1a;
+      color: #fff;
+      border-radius: 4px;
+      margin-right: 5px;
+      width: 200px;
+    }
+    button {
+      padding: 10px 15px;
+      background: #f0a500;
+      border: none;
+      border-radius: 4px;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ffbe32;
+    }
+    #out {
+      margin-top: 20px;
+      padding: 10px;
+      background: #1a1a1a;
+      border-left: 4px solid #f0a500;
+      min-height: 50px;
+      font-size: 18px;
+    }
+    .section {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>PUBG — Список оружия</h2>
+
+<div class="section">
+  <input id="gun" placeholder="Название оружия">
+  <button onclick="addGun()">Добавить</button>
+</div>
+
+<div class="section">
+  <input id="search" placeholder="Поиск оружия">
+  <button onclick="findGun()">Искать</button>
+</div>
+
+<button onclick="showAll()">Показать всё</button>
+
+<div id="out"></div>
+
+<script>
+   
+    
+  
+    function addGun() {
+      let g = document.getElementById("gun").value.trim();
+      if (g === "") {
+        alert("Введите оружие!");
+        return;
+      }
+      guns.push(g);
+      showAll();
+    }
+  
+    function showAll() {
+      renderList(guns);
+    }
+  
+    function findGun() {
+      let q = document.getElementById("search").value.toLowerCase();
+      let res = guns.filter(g => g.toLowerCase().includes(q));
+      renderList(res);
+    }
+  
+    
+    function renderList(list) {
+      let html = "";
+  
+      list.forEach((g, index) => {
+        html += `
+          <div>
+            • ${g}
+            <button style="margin-left:10px;background:#ff4d4d;color:white;border:none;padding:5px;border-radius:4px;cursor:pointer"
+                    onclick="deleteGun(${index})">
+              Удалить
+            </button>
+          </div>
+        `;
+      });
+  
+      if (list.length === 0) html = "Пусто";
+  
+      document.getElementById("out").innerHTML = html;
+    }
+  
+    function deleteGun(index) {
+      guns.splice(index, 1);
+    }
+  
+
+    showAll();
+  </script>
+  
+
+</body>
+</html>
